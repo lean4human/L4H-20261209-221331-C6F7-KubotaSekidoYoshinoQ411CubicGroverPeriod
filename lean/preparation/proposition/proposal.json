@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(G)$ be the set of directed edges obtained by giving each edge of $G$ both orientations. For $a\\in A(G)$ write $o(a)$ for its origin, $t(a)$ for its terminus and $a^{-1}$ for its reversal.",
+      "id": "directed-edges",
+      "lean_fragment": "noncomputable def kubotaSekidoYoshinoGrover {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Matrix G.Dart G.Dart ℂ :=\n  fun a b => if b.snd = a.fst then",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nU_{a,b}=\n\\begin{cases}\n  \\dfrac{2}{\\deg_G(t(b))}-1 & a=b^{-1},\\\\[4pt]\n  \\dfrac{2}{\\deg_G(t(b))} & t(b)=o(a),\\ a\\ne b^{-1},\\\\[4pt]\n  0 & t(b)\\ne o(a).\n\\end{cases}\n$$",
+      "id": "grover-entries",
+      "lean_fragment": "  fun a b => if b.snd = a.fst then\n    2 / (G.degree b.snd : ℂ) - (if a = b.symm then 1 else 0) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The period is the least positive integer $\\tau$ with $U^\\tau=I$.",
+      "id": "least-period",
+      "lean_fragment": "def kubotaSekidoYoshinoIsPeriod {n : Type*} [Fintype n] [DecidableEq n]\n    (U : Matrix n n ℂ) (τ : ℕ) : Prop :=\n  0 < τ ∧ U ^ τ = 1 ∧ ∀ σ, 0 < σ → σ < τ → U ^ σ ≠ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameter $\\ell$ is an odd positive integer with $3\\mid\\ell$.",
+      "id": "admissible-index",
+      "lean_fragment": "  ∃ l : ℕ, Odd l ∧ 3 ∣ l ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $G$ is finite, simple, connected, undirected and $3$-regular.",
+      "id": "graph-hypotheses",
+      "lean_fragment": "    ∃ (V : Type) (finiteV : Fintype V) (vertexDecEq : DecidableEq V)\n        (G : SimpleGraph V) (adjDecidable : DecidableRel G.Adj),\n      letI : Fintype V := finiteV\n      letI : DecidableEq V := vertexDecEq\n      letI : DecidableRel G.Adj := adjDecidable\n      G.Connected ∧ (∀ v, G.degree v = 3) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist an odd positive integer $\\ell$ divisible by $3$ and a finite, simple, connected, undirected $3$-regular graph $G$ for which the period is exactly $2\\ell$?",
+      "id": "existence-at-exact-period",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ l : ℕ, Odd l ∧ 3 ∣ l ∧\n    ∃ (V : Type) (finiteV : Fintype V) (vertexDecEq : DecidableEq V)\n        (G : SimpleGraph V) (adjDecidable : DecidableRel G.Adj),\n      letI : Fintype V := finiteV\n      letI : DecidableEq V := vertexDecEq\n      letI : DecidableRel G.Adj := adjDecidable\n      G.Connected ∧ (∀ v, G.degree v = 3) ∧\n        kubotaSekidoYoshinoIsPeriod (kubotaSekidoYoshinoGrover G) (2 * l)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3f97dd44f084766d610135b124d8b1fd540086d6",
+  "reading": {
+    "en": {
+      "contribution": "The target records the existence question with the complex Grover evolution matrix on directed edges and the least positive matrix return time.",
+      "credit": "Sho Kubota, Hiroto Sekido and Kiyoto Yoshino formulated Question 4.11 and excluded the period-six case in Theorem 3.1. The fixed TrureTuring declaration gives the general negative answer.",
+      "motivation": "Theorem 4.10 leaves a cubic alternative when the prescribed period is twice an odd multiple of three. Question 4.11 asks whether that alternative can occur for any admissible period.",
+      "statement": "Let $A(G)$ be the set of directed edges obtained by giving each edge of $G$ both orientations. For $a\\in A(G)$ write $o(a)$ for its origin, $t(a)$ for its terminus and $a^{-1}$ for its reversal. The complex Grover evolution matrix on $A(G)$ has entries\n\n$$\nU_{a,b}=\n\\begin{cases}\n  \\dfrac{2}{\\deg_G(t(b))}-1 & a=b^{-1},\\\\[4pt]\n  \\dfrac{2}{\\deg_G(t(b))} & t(b)=o(a),\\ a\\ne b^{-1},\\\\[4pt]\n  0 & t(b)\\ne o(a).\n\\end{cases}\n$$\n\nThe period is the least positive integer $\\tau$ with $U^\\tau=I$. Does there exist an odd positive integer $\\ell$ divisible by $3$ and a finite, simple, connected, undirected $3$-regular graph $G$ for which the period is exactly $2\\ell$?",
+      "title": "Kubota–Sekido–Yoshino Question 4.11 on Grover periods of cubic graphs"
+    },
+    "zh": {
+      "contribution": "冻结目标将原题登记为存在命题，用有向边上的复数 Grover 演化矩阵和最小正回返时间刻画所求周期。",
+      "credit": "Sho Kubota、Hiroto Sekido 和 Kiyoto Yoshino 提出问题 4.11，并在定理 3.1 中排除了周期六的三正则图。固定的 TrureTuring 声明给出一般否定答案。",
+      "motivation": "当所给周期是三的正奇数倍的两倍时，定理 4.10 留下了三正则图这一可能。问题 4.11 询问是否有任何合乎条件的周期能够实现这一情形。",
+      "statement": "将 $G$ 的每条边取两个方向，所得有向边集合记为 $A(G)$。对 $a\\in A(G)$，记 $o(a)$ 为起点，$t(a)$ 为终点，$a^{-1}$ 为反向边。以 $A(G)$ 为行列指标的复数 Grover 演化矩阵的元素为\n\n$$\nU_{a,b}=\n\\begin{cases}\n  \\dfrac{2}{\\deg_G(t(b))}-1 & a=b^{-1},\\\\[4pt]\n  \\dfrac{2}{\\deg_G(t(b))} & t(b)=o(a),\\ a\\ne b^{-1},\\\\[4pt]\n  0 & t(b)\\ne o(a).\n\\end{cases}\n$$\n\n周期是满足 $U^\\tau=I$ 的最小正整数 $\\tau$。是否存在能被 $3$ 整除的正奇数 $\\ell$ 和有限、连通的三正则无向简单图 $G$，其周期恰为 $2\\ell$？",
+      "title": "三正则图的 Grover 游走周期（Kubota–Sekido–Yoshino 问题 4.11）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-221331-C6F7-KubotaSekidoYoshinoQ411CubicGroverPeriod",
+  "review_scope": {
+    "boundary_cases": "Zero and negative integer values of l cannot give a positive period. Degree three and connectedness exclude empty and isolated-vertex cases. Minimality excludes a smaller positive return.",
+    "correspondence": {
+      "conclusion": "The proposition existentially couples one admissible l with a graph whose Grover matrix has least positive period 2l.",
+      "correspondence": "Each Lean witness determines a graph and an index as in the source. Each source witness can be represented using a labelled finite vertex type, symmetric irreflexive adjacency and decision instances.",
+      "definitions": "Sections 2.1 and 2.2 define directed edges, both matrix indices, the three Grover entries over the complex numbers and the least positive return. The target encodes these using darts and matrix powers.",
+      "hypotheses": "The graph is finite, simple, connected, undirected and cubic. A witness l is odd and divisible by three, with positivity implicit in the exact period and explicit in the frozen wording.",
+      "reviewer": "site-review-dH7868MSzGJBV_PpgBAafvDuz8BfwZXOhRd6YyeIAhI",
+      "scope": "Question 4.11 ranges over all admissible indices. Theorem 3.1 supplies the case l = 3. The classification of periods divisible by four is a separate question in Section 5.",
+      "source_statement": "Question 4.11 on page 14 asks whether a 3-regular graph of Grover period 2l exists for an odd integer l divisible by three, following the necessary condition in Theorem 4.10."
+    },
+    "dependencies": "The frozen target imports Mathlib for graphs, darts, finite types, complex matrices and arithmetic. The question and its definitions come from the cited arXiv version. The proof wrapper separately imports the fixed upstream declaration.",
+    "domains": "Vertex sets may have any finite size compatible with the graph hypotheses. The operator acts on complex vectors indexed by directed edges, and time is a positive natural number.",
+    "nonvacuity": "The arithmetic conditions admit l = 3 and l = 9, and K4 satisfies the graph conditions. The exact Grover period is the additional existence requirement.",
+    "preparer": "site-publication-3f97dd44f084766d610135b124d8b1fd540086d6",
+    "reviewer": "site-review-dH7868MSzGJBV_PpgBAafvDuz8BfwZXOhRd6YyeIAhI",
+    "source_sha256": "f57cdab80bfe74fc203e4c80c7cb1796a231a86932efd10190383e8979ace45a",
+    "target_digest": "15352c41a40fe293439d9d8befbc50a3f2cb309d05965d3b667b9d81ba81f908"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sho Kubota",
+      "Hiroto Sekido",
+      "Kiyoto Yoshino"
+    ],
+    "locator": "arXiv:2307.13227v1, §4, Question 4.11 and the preceding paragraph after Theorem 4.10, p. 14.",
+    "path": "README.md",
+    "prior_credit": "Kubota, Sekido and Yoshino pose Question 4.11. Their Theorem 4.10 identifies the cubic possibility for odd ℓ divisible by 3, and Theorem 3.1 rules it out at ℓ = 3.",
+    "revision": "3f97dd44f084766d610135b124d8b1fd540086d6",
+    "sha256": "f57cdab80bfe74fc203e4c80c7cb1796a231a86932efd10190383e8979ace45a"
+  },
+  "source_digest": "f57cdab80bfe74fc203e4c80c7cb1796a231a86932efd10190383e8979ace45a",
+  "sources": {
+    "README.md": {
+      "sha256": "f57cdab80bfe74fc203e4c80c7cb1796a231a86932efd10190383e8979ace45a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\n/-- Grover time evolution on the directed edges of a simple graph. -/\nnoncomputable def kubotaSekidoYoshinoGrover {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Matrix G.Dart G.Dart ℂ :=\n  fun a b => if b.snd = a.fst then\n    2 / (G.degree b.snd : ℂ) - (if a = b.symm then 1 else 0) else 0\n\n/-- The least positive return time of a matrix. -/\ndef kubotaSekidoYoshinoIsPeriod {n : Type*} [Fintype n] [DecidableEq n]\n    (U : Matrix n n ℂ) (τ : ℕ) : Prop :=\n  0 < τ ∧ U ^ τ = 1 ∧ ∀ σ, 0 < σ → σ < τ → U ^ σ ≠ 1\n\n/-- The existence question in arXiv:2307.13227v1, Question 4.11. -/\ndef wishpool_target_prop : Prop :=\n  ∃ l : ℕ, Odd l ∧ 3 ∣ l ∧\n    ∃ (V : Type) (finiteV : Fintype V) (vertexDecEq : DecidableEq V)\n        (G : SimpleGraph V) (adjDecidable : DecidableRel G.Adj),\n      letI : Fintype V := finiteV\n      letI : DecidableEq V := vertexDecEq\n      letI : DecidableRel G.Adj := adjDecidable\n      G.Connected ∧ (∀ v, G.degree v = 3) ∧\n        kubotaSekidoYoshinoIsPeriod (kubotaSekidoYoshinoGrover G) (2 * l)\n",
+    "state": "preparing",
+    "target_digest": "15352c41a40fe293439d9d8befbc50a3f2cb309d05965d3b667b9d81ba81f908"
+  },
+  "target_id": "proposition"
+}

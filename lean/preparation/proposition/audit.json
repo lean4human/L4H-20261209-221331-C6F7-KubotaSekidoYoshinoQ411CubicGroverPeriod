@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Reversal interchanges distinct adjacent endpoints and is a dart by symmetry. Irreflexivity excludes loops from the directed-edge set.",
+      "clause": "directed-edges",
+      "conclusion": "The Lean matrix has the same row and column index set A(G) as the complex matrix in Section 2.2.",
+      "definitions": "Section 2.1 uses the ordered adjacent pair xy. Mathlib stores that pair in G.Dart, with a.fst, a.snd and a.symm giving origin, terminus and reversal.",
+      "dependencies": "The target imports Mathlib for SimpleGraph, Dart, finite types and complex matrices. The dart mapping uses the adjacency of G.",
+      "hypotheses": "SimpleGraph adjacency is symmetric and irreflexive. Finite vertices and decidable adjacency give a finite index type for the matrix.",
+      "nonvacuity": "A connected cubic graph has a vertex with three neighbors, so its directed-edge set contains a dart and its reversal.",
+      "quantifiers": "For each graph, every ordered adjacent pair is a dart, and both indices range over the set of all darts.",
+      "scope_and_credit": "The ordered-edge convention and the endpoint and reversal notation come from Kubota, Sekido and Yoshino in Section 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A reversal satisfies a.fst = b.snd, so that case necessarily lies inside the transition branch. Failure of composability gives the zero branch.",
+      "clause": "grover-entries",
+      "conclusion": "For a reversal Lean gives two over the degree minus one. For another composable pair it gives two over the degree. For a mismatch it gives zero.",
+      "definitions": "Lean first tests b.snd = a.fst and uses the degree of b.snd. Inside the transition branch it subtracts the indicator of a = b.symm.",
+      "dependencies": "The formula uses Mathlib dart endpoints, reversal, graph degree and natural-to-complex coercion. Its indices are the darts from the preceding clause.",
+      "hypotheses": "The denominator is the degree of a vertex of G. In the cubic question each such degree is three, so both fractions are defined.",
+      "nonvacuity": "At each vertex of a cubic graph an incoming dart has one outgoing reversal and two different outgoing darts in the transition branch.",
+      "quantifiers": "The formula applies to every ordered pair of darts a and b of the same graph, with a the row and b the column.",
+      "scope_and_credit": "The three entries are the Grover evolution convention of Section 2.2, with the degree taken at the terminus of the column dart.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tau zero fails positivity. When tau is one, the smaller-positive-exponent condition has empty range and the return equality decides the case.",
+      "clause": "least-period",
+      "conclusion": "The conjunction makes tau the least positive exponent returning the whole matrix to the identity, as specified in Section 2.2.",
+      "definitions": "The predicate conjoins positivity, equality of the tau-th matrix power to the identity and failure of every smaller positive power to equal the identity.",
+      "dependencies": "Mathlib supplies matrix powers and the identity matrix written as 1. Finite decidable indices support the matrix operations.",
+      "hypotheses": "The matrix has the same finite set of row and column indices, so matrix powers and the matrix identity are defined.",
+      "nonvacuity": "The predicate allows genuine least periods. Lemma 2.6 gives period six for C6 as an example of an exact return time.",
+      "quantifiers": "For each proposed period tau, the condition quantifies over every natural sigma that is positive and smaller than tau.",
+      "scope_and_credit": "Section 2.2 defines the first return of the full evolution operator. Question 4.11 applies this definition at time 2l.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative integer indices give negative proposed times, and zero fails both the positivity and oddness conditions. The first admissible index is three.",
+      "clause": "admissible-index",
+      "conclusion": "The Lean indices are exactly the positive odd multiples of three that can index the required period in Question 4.11.",
+      "definitions": "Odd l expresses oddness on natural numbers. The expression 3 ∣ l puts three on the left as the divisor of l.",
+      "dependencies": "The arithmetic uses Mathlib natural parity and divisibility. The positive domain follows from the period convention in Section 2.2.",
+      "hypotheses": "The source exact positive period 2l entails l > 0 even with integer phrasing. Odd l on natural numbers also entails l > 0.",
+      "nonvacuity": "The values three, nine and fifteen satisfy the arithmetic restrictions, so the range of the existential parameter is nonempty.",
+      "quantifiers": "The same existentially chosen natural l is used in Odd l, 3 ∣ l and the proposed period 2 * l.",
+      "scope_and_credit": "Question 4.11 supplies the arithmetic conditions. Theorem 3.1 treats the first value l = 3 as a special case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Connectedness supplies a vertex and excludes the empty graph. Universal degree three rules out isolated vertices and forces at least four vertices in a simple graph.",
+      "clause": "graph-hypotheses",
+      "conclusion": "Each Lean witness supplies a graph in the stated class. Every graph in that class can be labelled on a finite type with the required decision instances.",
+      "definitions": "Fintype V implements finite vertices. SimpleGraph V provides an undirected simple graph, with G.Connected and universal degree three enforcing the remaining conditions.",
+      "dependencies": "Mathlib supplies Connected and degree for SimpleGraph. The decision instances implement finite computations with vertices and adjacency.",
+      "hypotheses": "The paper fixes finite, simple, connected, undirected graphs in Section 2.1. Question 4.11 adds degree three at every vertex.",
+      "nonvacuity": "The complete graph K4 satisfies finite, simple, connected, undirected and cubic, so these graph hypotheses can hold together.",
+      "quantifiers": "After l the target quantifies over a vertex type with finite decidable structure and a simple graph with decidable adjacency. Degree three covers every vertex.",
+      "scope_and_credit": "Kubota, Sekido and Yoshino fix the graph class in Section 2.1. Question 4.11 focuses on cubic regularity inside that class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Theorem 3.1 excludes l = 3 since C6 has degree two. Periods divisible by four lie outside the odd-l range.",
+      "clause": "existence-at-exact-period",
+      "conclusion": "A proof would exhibit an admissible pair of index and graph. A disproof excludes every such pair by contradicting the period condition for a hypothetical witness.",
+      "definitions": "The target composes the arc Grover operator with the least-positive-return predicate at twice the chosen l.",
+      "dependencies": "The statement uses the paper definitions encoded in the target. The fixed TrureTuring declaration supplies the disproof through the separate Solution.lean.",
+      "hypotheses": "The same l satisfies oddness and divisibility by three. Its chosen graph is finite, simple, undirected, connected and cubic.",
+      "nonvacuity": "Admissible indices and finite connected cubic graphs exist separately, so the exact-period condition determines the existence question.",
+      "quantifiers": "The target chooses a single l together with one graph whose least period is exactly 2 * l. Every witness supplies all the stated conjuncts.",
+      "scope_and_credit": "Kubota, Sekido and Yoshino posed the existence question after Theorem 4.10. The fixed TrureTuring result supplies the general negative answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2cd3ee6a7ff0971028e46c99671e48f501d4251972def583f016250697e037f4",
+  "repository": "lean4human/L4H-20261209-221331-C6F7-KubotaSekidoYoshinoQ411CubicGroverPeriod",
+  "reviewer_operation": "site-review-dH7868MSzGJBV_PpgBAafvDuz8BfwZXOhRd6YyeIAhI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the full question and its lead-in on page 14 with the definitions on pages 3 and 4. The six clauses cover the directed edge set, the complete matrix, positive minimal period, admissible l, the graph hypotheses and the existential pairing at period 2l. Theorem 3.1 answers l = 3 in the same version. The Section 5 classification addresses regular graphs with periods divisible by four and has its own source coordinate.",
+  "source_digest": "f57cdab80bfe74fc203e4c80c7cb1796a231a86932efd10190383e8979ace45a",
+  "target_id": "proposition"
+}
