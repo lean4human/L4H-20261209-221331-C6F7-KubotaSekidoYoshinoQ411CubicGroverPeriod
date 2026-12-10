@@ -24,6 +24,30 @@
           "value": "判定定理 4.10 留下的三正则情形能否在某个 3 的正奇数倍处实现。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero and negative integer values of l cannot give a positive period. Degree three and connectedness exclude empty and isolated-vertex cases. Minimality excludes a smaller positive return.",
+        "correspondence": {
+          "conclusion": "The proposition existentially couples one admissible l with a graph whose Grover matrix has least positive period 2l.",
+          "correspondence": "Each Lean witness determines a graph and an index as in the source. Each source witness can be represented using a labelled finite vertex type, symmetric irreflexive adjacency and decision instances.",
+          "definitions": "Sections 2.1 and 2.2 define directed edges, both matrix indices, the three Grover entries over the complex numbers and the least positive return. The target encodes these using darts and matrix powers.",
+          "hypotheses": "The graph is finite, simple, connected, undirected and cubic. A witness l is odd and divisible by three, with positivity implicit in the exact period and explicit in the frozen wording.",
+          "reviewer": "site-review-dH7868MSzGJBV_PpgBAafvDuz8BfwZXOhRd6YyeIAhI",
+          "scope": "Question 4.11 ranges over all admissible indices. Theorem 3.1 supplies the case l = 3. The classification of periods divisible by four is a separate question in Section 5.",
+          "source_statement": "Question 4.11 on page 14 asks whether a 3-regular graph of Grover period 2l exists for an odd integer l divisible by three, following the necessary condition in Theorem 4.10."
+        },
+        "dependencies": "The frozen target imports Mathlib for graphs, darts, finite types, complex matrices and arithmetic. The question and its definitions come from the cited arXiv version. The proof wrapper separately imports the fixed upstream declaration.",
+        "domains": "Vertex sets may have any finite size compatible with the graph hypotheses. The operator acts on complex vectors indexed by directed edges, and time is a positive natural number.",
+        "evidence": {
+          "audit_sha256": "73c591b7e26017b9d40f08f7d00575b2c10966c1cf42f5fa95b61e2f8bb52db3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2cd3ee6a7ff0971028e46c99671e48f501d4251972def583f016250697e037f4"
+        },
+        "nonvacuity": "The arithmetic conditions admit l = 3 and l = 9, and K4 satisfies the graph conditions. The exact Grover period is the additional existence requirement.",
+        "preparer": "site-publication-3f97dd44f084766d610135b124d8b1fd540086d6",
+        "reviewer": "site-review-dH7868MSzGJBV_PpgBAafvDuz8BfwZXOhRd6YyeIAhI",
+        "source_sha256": "f57cdab80bfe74fc203e4c80c7cb1796a231a86932efd10190383e8979ace45a",
+        "target_digest": "15352c41a40fe293439d9d8befbc50a3f2cb309d05965d3b667b9d81ba81f908"
+      },
       "source": {
         "authors": [
           "Sho Kubota",
@@ -36,7 +60,7 @@
         "revision": "3f97dd44f084766d610135b124d8b1fd540086d6",
         "sha256": "f57cdab80bfe74fc203e4c80c7cb1796a231a86932efd10190383e8979ace45a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "15352c41a40fe293439d9d8befbc50a3f2cb309d05965d3b667b9d81ba81f908"
     }
   }
